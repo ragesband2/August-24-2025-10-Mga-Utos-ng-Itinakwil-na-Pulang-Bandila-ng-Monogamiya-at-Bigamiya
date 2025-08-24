@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Mga Utos ng Itinakwil na Pulang Bandila</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .commandments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .commandment-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .commandment-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .commandment-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .commandment-btn:hover::before {
+            left: 100%;
+        }
+
+        .summary-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 18px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block;
+            margin: 0 auto;
+            font-size: 1.1em;
+        }
+
+        .summary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .commandments-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10 Mga Utos ng Itinakwil na Pulang Bandila<br>ng Monogamiya at Bigamiya</h1>
+        
+        <div class="commandments-grid">
+            <button class="commandment-btn" data-text="Unang Utos: Huwag kang magsisimula ng lihim na romantikong relasyon.">1</button>
+            <button class="commandment-btn" data-text="Ikalawang Utos: Huwag mong itago ang iyong estado ng kasal sa mga kasama.">2</button>
+            <button class="commandment-btn" data-text="Ikatlong Utos: Huwag kang magpabor sa isa kaysa sa iba nang hindi makatarungan.">3</button>
+            <button class="commandment-btn" data-text="Ikaapat na Utos: Huwag kang magsisinungaling tungkol sa iyong mga intensyon sa relasyon.">4</button>
+            <button class="commandment-btn" data-text="Ikalimang Utos: Huwag kang pabayaan ang emosyonal na pangangailangan ng kahit sino man.">5</button>
+            <button class="commandment-btn" data-text="Ikaanim na Utos: Huwag kang gumamit ng pagkamuhi upang kontrolin ang mga kasama.">6</button>
+            <button class="commandment-btn" data-text="Ikapitong Utos: Huwag kang masiraing ang mga pangako na ibinigay mo sa mga kasama.">7</button>
+            <button class="commandment-btn" data-text="Ikawalong Utos: Huwag kang magpakasali sa mga personal na alitan nang walang pahintulot.">8</button>
+            <button class="commandment-btn" data-text="Ika siyam na Utos: Huwag kang pabayaan ang mga hangganan ng batas sa relasyon.">9</button>
+            <button class="commandment-btn" data-text="Ikasampung Utos: Huwag kang iiwan ang responsibilidad patungo sa mga kasama.">10</button>
+        </div>
+        
+        <button class="summary-btn" data-text="Pangkalahatang Balita: Ang sampung utos na ito ay nagpapakita ng mga pulang bandila na dapat iwasan sa monogamiya at bigamiya: lihim, panlilinlang, hindi makatarungang pagtrato, nabasurang mga pangako, at pabaya sa responsibilidad. 🚩💔❌ Tandaan na kailangan mong komunikahin nang bukas, igalang ang mga hangganan, at ihonra ang mga pangako. ❤️🤝✨">PANGKALAHATANG BALITA</button>
+    </div>
+
+    <script>
+        // Tingnan kung suportado ang speech synthesis
+        if ('speechSynthesis' in window) {
+            const synth = window.speechSynthesis;
+            
+            document.querySelectorAll('.commandment-btn, .summary-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const textToSpeak = this.getAttribute('data-text');
+                    
+                    // Itigil ang anumang nagsisimulang pagbigkas
+                    synth.cancel();
+                    
+                    // Lumikha ng bagong speech utterance
+                    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                    
+                    // Ihanda ang mga katangian ng boses
+                    utterance.rate = 0.9; // Bahagyang mabagal para mas madaling maintindihan
+                    utterance.pitch = 1.1; // Bahagyang mataas na tono
+                    utterance.volume = 1; // Buong dami
+                    
+                    // Magbigkas ng teksto
+                    synth.speak(utterance);
+                });
+            });
+        } else {
+            alert('Pasensya, hindi suportado ng iyong browser ang text-to-speech na kakayahan.');
+        }
+    </script>
+</body>
+</html>
